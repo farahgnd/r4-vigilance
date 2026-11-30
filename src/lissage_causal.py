@@ -14,12 +14,14 @@ Règles anti-fuite :
 Comparaison : SVR brute contre SVR lissée, sur les MÊMES 23 sujets et les MÊMES plis,
 test de Wilcoxon apparié, correction de Holm sur les modalités.
 
-Lit : results/predictions_<modalites>.csv (grille v2, principale).
-Produit : results/lissage_causal_par_sujet.csv et results/lissage_causal_comparaisons.csv
+Lit : <dossier>/predictions_<modalites>.csv (grille v1 par défaut, principale).
+Produit : <dossier>/lissage_causal_par_sujet.csv et <dossier>/lissage_causal_comparaisons.csv
 
 Usage :
-    python src/lissage_causal.py
+    python src/lissage_causal.py                      (grille v1, principale)
+    python src/lissage_causal.py --dossier results    (grille v2, sensibilité)
 """
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +30,7 @@ from scipy.stats import wilcoxon
 
 LONGUEUR = 7
 MODELE = "svr_rbf"
+DOSSIER = Path("results/grille_v1")  # remplacé par --dossier
 MODALITES = ["eog", "eeg_2hz_front", "eeg_2hz_front+eog"]
 
 
@@ -49,11 +52,15 @@ def rmse(a, b) -> float:
 
 
 def main():
+    global DOSSIER
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dossier", default="results/grille_v1", help="results/grille_v1 (principale) ou results (grille v2)")
+    DOSSIER = Path(ap.parse_args().dossier)
     lignes = []
     for mod in MODALITES:
-        chemin = Path(f"results/predictions_{mod}.csv")
+        chemin = DOSSIER / f"predictions_{mod}.csv"
         if not chemin.exists():
-            raise SystemExit(f"Prédictions absentes : {chemin} (lancer src/baselines.py --grille v2)")
+            raise SystemExit(f"Prédictions absentes : {chemin} (lancer src/baselines.py)")
         df = pd.read_csv(chemin)
         df = df[df["modele"] == MODELE].sort_values(["sujet", "session", "t"])
         for sujet, sous in df.groupby("sujet", sort=False):
@@ -68,8 +75,8 @@ def main():
                 "COR_lissee": cor(vrai, lisse), "RMSE_lissee": rmse(vrai, lisse),
             })
     par_sujet = pd.DataFrame(lignes)
-    Path("results").mkdir(exist_ok=True)
-    par_sujet.to_csv("results/lissage_causal_par_sujet.csv", index=False)
+    DOSSIER.mkdir(parents=True, exist_ok=True)
+    par_sujet.to_csv(DOSSIER / "lissage_causal_par_sujet.csv", index=False)
 
     comps = []
     for mod, sous in par_sujet.groupby("modalites", sort=False):
@@ -94,7 +101,7 @@ def main():
             courant = max(courant, (m - rang) * p[i])
             ajust[i] = min(1.0, courant)
         comp.loc[masque, "p_holm"] = ajust
-    comp.to_csv("results/lissage_causal_comparaisons.csv", index=False)
+    comp.to_csv(DOSSIER / "lissage_causal_comparaisons.csv", index=False)
 
     pd.set_option("display.width", 200)
     print(f"SVR brute contre SVR lissée causale (longueur {LONGUEUR}), 23 sujets, mêmes plis :")

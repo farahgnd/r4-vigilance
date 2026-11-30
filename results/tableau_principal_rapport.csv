@@ -1,0 +1,9 @@
+modalite,cle,article_COR,article_RMSE,article_source,v1_COR,v1_RMSE,v2_COR,v2_RMSE,LOSO_COR,LOSO_RMSE
+EOG frontal (ICA-MINUS),eog,0.7773,0.1188,"Tableau 2, p. 9",0.764 ± 0.193 [0.680 ; 0.835],0.126 ± 0.040 [0.110 ; 0.143],0.747 ± 0.228,0.129 ± 0.043,0.789 ± 0.248 [0.671 ; 0.870],0.154 ± 0.065 [0.129 ; 0.182]
+EEG frontal 2 Hz,eeg_2hz_front,0.6502,0.1463,"Tableau 3, p. 9",0.613 ± 0.265 [0.505 ; 0.715],0.151 ± 0.038 [0.137 ; 0.167],0.571 ± 0.300,0.159 ± 0.038,0.532 ± 0.387 [0.368 ; 0.676],0.248 ± 0.117 [0.203 ; 0.296]
+EEG postérieur 2 Hz,eeg_2hz_post,0.7001,0.1327,"Tableau 3, p. 9",0.647 ± 0.240 [0.549 ; 0.740],0.152 ± 0.038 [0.138 ; 0.167],0.545 ± 0.351,0.159 ± 0.052,—,—
+EEG temporal 2 Hz,eeg_2hz_temp,0.6678,0.1385,"Tableau 3, p. 9",0.633 ± 0.273 [0.522 ; 0.737],0.149 ± 0.036 [0.135 ; 0.164],0.573 ± 0.315,0.157 ± 0.061,—,—
+EEG frontal 5 bandes,eeg_5b_front,0.5749,0.164,"Tableau 3, p. 9",0.605 ± 0.228 [0.514 ; 0.693],0.160 ± 0.036 [0.146 ; 0.175],0.542 ± 0.297,0.168 ± 0.046,—,—
+Fusion frontale (SVR),eeg_2hz_front+eog,0.83,0.1,Texte p. 11,0.775 ± 0.212 [0.683 ; 0.856],0.117 ± 0.030 [0.106 ; 0.129],0.732 ± 0.281,0.126 ± 0.038,0.810 ± 0.208 [0.716 ; 0.879],0.188 ± 0.104 [0.151 ; 0.232]
+Fusion frontale (CCRF),,0.84,0.1,Texte p. 11 ; non reproduit,non reproduit,non reproduit,—,—,—,—
+Fusion frontale (CCNF),,0.85,0.09,Texte p. 11 ; non reproduit,non reproduit,non reproduit,—,—,—,—
