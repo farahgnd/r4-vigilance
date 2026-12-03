@@ -1,6 +1,6 @@
 {
   "_commentaire": "Noms de dossiers et de variables à vérifier avec la sortie de src/explore.py, puis à corriger ici si besoin.",
-  "data_dir": "C:/Users/WIN11/Downloads/SEED-VIG/SEED-VIG",
+  "data_dir": "/Users/erica/Documents/SEED-VIG",
   "label_dir": "perclos_labels",
   "label_key": "perclos",
   "modalities": {
