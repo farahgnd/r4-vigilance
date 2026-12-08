@@ -1,0 +1,67 @@
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 32 concurrent workers.
+[Parallel(n_jobs=-1)]: Done   8 tasks      | elapsed: 10.7min
+[Parallel(n_jobs=-1)]: Done  21 tasks      | elapsed: 12.4min
+[Parallel(n_jobs=-1)]: Done  34 tasks      | elapsed: 16.8min
+[Parallel(n_jobs=-1)]: Done  49 tasks      | elapsed: 28.2min
+[Parallel(n_jobs=-1)]: Done  64 tasks      | elapsed: 29.5min
+[Parallel(n_jobs=-1)]: Done  81 tasks      | elapsed: 36.6min
+[Parallel(n_jobs=-1)]: Done  98 tasks      | elapsed: 43.0min
+[Parallel(n_jobs=-1)]: Done 117 tasks      | elapsed: 44.2min
+[Parallel(n_jobs=-1)]: Done 136 tasks      | elapsed: 61.6min
+[Parallel(n_jobs=-1)]: Done 169 out of 210 | elapsed: 73.1min remaining: 17.7min
+[Parallel(n_jobs=-1)]: Done 191 out of 210 | elapsed: 80.3min remaining:  8.0min
+[Parallel(n_jobs=-1)]: Done 210 out of 210 | elapsed: 82.1min finished
+Terminé en 4928 s
+               config                       protocole    COR  COR_std   RMSE  RMSE_std  RMSE_baseline_moyenne
+                  EOG          intra-séance (étape 1) 0.7712   0.2276 0.1257    0.0522                    NaN
+                  EOG        par sujet, norm. globale 0.7902   0.2328 0.1520    0.0724                 0.2536
+                  EOG par sujet, norm. par expérience 0.7774   0.1733 0.1817    0.0640                 0.2536
+       EEG postérieur          intra-séance (étape 1) 0.6574   0.2772 0.1449    0.0559                    NaN
+       EEG postérieur        par sujet, norm. globale 0.6234   0.2632 0.2458    0.1346                 0.2536
+       EEG postérieur par sujet, norm. par expérience 0.6271   0.1832 0.2150    0.0684                 0.2536
+          EEG frontal          intra-séance (étape 1) 0.6326   0.2662 0.1511    0.0428                    NaN
+          EEG frontal        par sujet, norm. globale 0.5889   0.2905 0.2305    0.0742                 0.2536
+          EEG frontal par sujet, norm. par expérience 0.6232   0.2453 0.2130    0.0693                 0.2536
+Fusion EOG+postérieur          intra-séance (étape 1) 0.8100   0.2001 0.1104    0.0360                    NaN
+Fusion EOG+postérieur        par sujet, norm. globale 0.8646   0.0773 0.1630    0.0821                 0.2536
+Fusion EOG+postérieur par sujet, norm. par expérience 0.8253   0.1085 0.1702    0.0519                 0.2536
+   Fusion EOG+frontal          intra-séance (étape 1) 0.7959   0.2042 0.1096    0.0361                    NaN
+   Fusion EOG+frontal        par sujet, norm. globale 0.7698   0.2593 0.1930    0.0909                 0.2536
+   Fusion EOG+frontal par sujet, norm. par expérience 0.8241   0.1217 0.1736    0.0540                 0.2536
+                      config                               comparaison metric    diff  p_wilcoxon  A_meilleur
+                         EOG        par sujet (globale) - intra-séance    COR  0.0191      0.2226         NaN
+                         EOG        par sujet (globale) - intra-séance   RMSE  0.0262      0.1511         NaN
+                         EOG par sujet (par expérience) - intra-séance    COR  0.0063      0.7998         NaN
+                         EOG par sujet (par expérience) - intra-séance   RMSE  0.0560      0.0001         NaN
+              EEG postérieur        par sujet (globale) - intra-séance    COR -0.0340      0.3146         NaN
+              EEG postérieur        par sujet (globale) - intra-séance   RMSE  0.1009      0.0000         NaN
+              EEG postérieur par sujet (par expérience) - intra-séance    COR -0.0303      0.2226         NaN
+              EEG postérieur par sujet (par expérience) - intra-séance   RMSE  0.0701      0.0000         NaN
+                 EEG frontal        par sujet (globale) - intra-séance    COR -0.0438      0.4274         NaN
+                 EEG frontal        par sujet (globale) - intra-séance   RMSE  0.0794      0.0000         NaN
+                 EEG frontal par sujet (par expérience) - intra-séance    COR -0.0094      0.9406         NaN
+                 EEG frontal par sujet (par expérience) - intra-séance   RMSE  0.0619      0.0000         NaN
+       Fusion EOG+postérieur        par sujet (globale) - intra-séance    COR  0.0546      0.0698         NaN
+       Fusion EOG+postérieur        par sujet (globale) - intra-séance   RMSE  0.0526      0.0021         NaN
+       Fusion EOG+postérieur par sujet (par expérience) - intra-séance    COR  0.0153      0.9881         NaN
+       Fusion EOG+postérieur par sujet (par expérience) - intra-séance   RMSE  0.0598      0.0000         NaN
+          Fusion EOG+frontal        par sujet (globale) - intra-séance    COR -0.0261      0.8697         NaN
+          Fusion EOG+frontal        par sujet (globale) - intra-séance   RMSE  0.0834      0.0000         NaN
+          Fusion EOG+frontal par sujet (par expérience) - intra-séance    COR  0.0282      0.4820         NaN
+          Fusion EOG+frontal par sujet (par expérience) - intra-séance   RMSE  0.0640      0.0000         NaN
+   Fusion EOG+frontal vs EOG                       par sujet (globale)    COR -0.0204      0.8229        13.0
+   Fusion EOG+frontal vs EOG                       par sujet (globale)   RMSE  0.0410      0.0007         4.0
+Fusion EOG+postérieur vs EOG                       par sujet (globale)    COR  0.0744      0.0605        14.0
+Fusion EOG+postérieur vs EOG                       par sujet (globale)   RMSE  0.0111      0.7540        13.0
+       EOG vs EEG postérieur                       par sujet (globale)    COR  0.1668      0.0179        18.0
+       EOG vs EEG postérieur                       par sujet (globale)   RMSE -0.0939      0.0031        18.0
+          EOG vs EEG frontal                       par sujet (globale)    COR  0.2014      0.0043        19.0
+          EOG vs EEG frontal                       par sujet (globale)   RMSE -0.0786      0.0002        19.0
+   Fusion EOG+frontal vs EOG                par sujet (par expérience)    COR  0.0467      0.0484        16.0
+   Fusion EOG+frontal vs EOG                par sujet (par expérience)   RMSE -0.0081      0.4634        12.0
+Fusion EOG+postérieur vs EOG                par sujet (par expérience)    COR  0.0479      0.1601        15.0
+Fusion EOG+postérieur vs EOG                par sujet (par expérience)   RMSE -0.0115      0.2861        14.0
+       EOG vs EEG postérieur                par sujet (par expérience)    COR  0.1504      0.0027        18.0
+       EOG vs EEG postérieur                par sujet (par expérience)   RMSE -0.0333      0.0008        21.0
+          EOG vs EEG frontal                par sujet (par expérience)    COR  0.1543      0.0035        19.0
+          EOG vs EEG frontal                par sujet (par expérience)   RMSE -0.0313      0.0049        17.0

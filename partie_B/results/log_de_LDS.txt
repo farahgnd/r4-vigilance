@@ -1,0 +1,57 @@
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 32 concurrent workers.
+[Parallel(n_jobs=-1)]: Done   5 out of  23 | elapsed: 65.7min remaining: 236.7min
+[Parallel(n_jobs=-1)]: Done  10 out of  23 | elapsed: 66.7min remaining: 86.7min
+[Parallel(n_jobs=-1)]: Done  15 out of  23 | elapsed: 67.1min remaining: 35.8min
+[Parallel(n_jobs=-1)]: Done  20 out of  23 | elapsed: 67.5min remaining: 10.1min
+[Parallel(n_jobs=-1)]: Done  23 out of  23 | elapsed: 67.7min finished
+Terminé en 4064 s
+              config     method  COR_mean  COR_std  RMSE_mean  RMSE_std  COR_paper  RMSE_paper
+    EEG Forehead 2Hz        SVR    0.6326   0.2662     0.1511    0.0428     0.6502      0.1463
+    EEG Forehead 2Hz SVR-oracle    0.6985   0.2656     0.1289    0.0292     0.6502      0.1463
+ EEG Forehead 5Bands        SVR    0.6258   0.2286     0.1617    0.0583     0.5749      0.1640
+ EEG Forehead 5Bands SVR-oracle    0.7222   0.1862     0.1330    0.0327     0.5749      0.1640
+   EEG Posterior 2Hz       CCNF    0.6940   0.2277     0.1353    0.0323        NaN         NaN
+   EEG Posterior 2Hz       CCRF    0.6870   0.2776     0.1383    0.0560        NaN         NaN
+   EEG Posterior 2Hz        SVR    0.6574   0.2772     0.1449    0.0559     0.7001      0.1327
+   EEG Posterior 2Hz SVR-oracle    0.7571   0.1922     0.1256    0.0354     0.7001      0.1327
+EEG Posterior 5Bands        SVR    0.6790   0.2746     0.1393    0.0364     0.6807      0.1429
+EEG Posterior 5Bands SVR-oracle    0.7705   0.1575     0.1259    0.0346     0.6807      0.1429
+    EEG Temporal 2Hz        SVR    0.6410   0.2771     0.1464    0.0531     0.6678      0.1385
+    EEG Temporal 2Hz SVR-oracle    0.7370   0.1915     0.1293    0.0373     0.6678      0.1385
+ EEG Temporal 5Bands        SVR    0.6604   0.2607     0.1456    0.0531     0.6410      0.1603
+ EEG Temporal 5Bands SVR-oracle    0.7389   0.2036     0.1291    0.0358     0.6410      0.1603
+             EOG ICA        SVR    0.7831   0.2272     0.1208    0.0436     0.4774      0.1582
+             EOG ICA SVR-oracle    0.8615   0.1275     0.0953    0.0314     0.4774      0.1582
+       EOG ICA-MINUS       CCNF    0.7786   0.2140     0.1203    0.0421        NaN         NaN
+       EOG ICA-MINUS       CCRF    0.7765   0.2272     0.1238    0.0509        NaN         NaN
+       EOG ICA-MINUS        SVR    0.7712   0.2276     0.1257    0.0522     0.7773      0.1188
+       EOG ICA-MINUS SVR-oracle    0.8685   0.1059     0.0974    0.0329     0.7773      0.1188
+           EOG MINUS        SVR    0.7658   0.2067     0.1252    0.0472     0.7193      0.1288
+           EOG MINUS SVR-oracle    0.8692   0.1037     0.0965    0.0314     0.7193      0.1288
+ Fusion EOG+Forehead       CCNF    0.8313   0.1288     0.1056    0.0232     0.8500      0.0900
+ Fusion EOG+Forehead       CCRF    0.8028   0.2010     0.1074    0.0360     0.8400      0.1000
+ Fusion EOG+Forehead        SVR    0.7959   0.2042     0.1096    0.0361     0.8300      0.1000
+ Fusion EOG+Forehead SVR-oracle    0.8863   0.0918     0.0881    0.0243        NaN         NaN
+Fusion EOG+Posterior       CCNF    0.8090   0.1333     0.1151    0.0325        NaN         NaN
+Fusion EOG+Posterior       CCRF    0.8218   0.1973     0.1072    0.0356        NaN         NaN
+Fusion EOG+Posterior        SVR    0.8100   0.2001     0.1104    0.0360        NaN         NaN
+Fusion EOG+Posterior SVR-oracle    0.8738   0.0928     0.0958    0.0295        NaN         NaN
+ Fusion EOG+Temporal       CCNF    0.8281   0.1154     0.1088    0.0252        NaN         NaN
+ Fusion EOG+Temporal       CCRF    0.8306   0.1714     0.1038    0.0305        NaN         NaN
+ Fusion EOG+Temporal        SVR    0.8214   0.1753     0.1065    0.0310        NaN         NaN
+ Fusion EOG+Temporal SVR-oracle    0.8817   0.0899     0.0931    0.0283        NaN         NaN
+                   A                 B metric  mean_diff  A_better  n  wilcoxon_p  anova_p
+       EOG ICA-MINUS EEG Posterior 2Hz    COR     0.1137        17 23      0.0301   0.1354
+       EOG ICA-MINUS EEG Posterior 2Hz   RMSE    -0.0192        15 23      0.1695   0.2361
+       EOG ICA-MINUS  EEG Forehead 2Hz    COR     0.1385        17 23      0.0163   0.0644
+       EOG ICA-MINUS  EEG Forehead 2Hz   RMSE    -0.0254        18 23      0.0214   0.0784
+ Fusion EOG+Forehead     EOG ICA-MINUS    COR     0.0248        15 23      0.2345   0.6997
+ Fusion EOG+Forehead     EOG ICA-MINUS   RMSE    -0.0162        15 23      0.0522   0.2288
+Fusion EOG+Posterior     EOG ICA-MINUS    COR     0.0389        16 23      0.0563   0.5418
+Fusion EOG+Posterior     EOG ICA-MINUS   RMSE    -0.0153        16 23      0.0802   0.2540
+ Fusion EOG+Temporal     EOG ICA-MINUS    COR     0.0503        17 23      0.0384   0.4060
+ Fusion EOG+Temporal     EOG ICA-MINUS   RMSE    -0.0193        18 23      0.0163   0.1356
+ Fusion EOG+Forehead  EEG Forehead 2Hz    COR     0.1633        20 23      0.0000   0.0242
+ Fusion EOG+Forehead  EEG Forehead 2Hz   RMSE    -0.0415        18 23      0.0001   0.0009
+Fusion EOG+Posterior EEG Posterior 2Hz    COR     0.1526        19 23      0.0003   0.0379
+Fusion EOG+Posterior EEG Posterior 2Hz   RMSE    -0.0345        19 23      0.0002   0.0169

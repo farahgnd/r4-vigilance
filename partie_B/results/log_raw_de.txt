@@ -1,0 +1,5 @@
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:    1.2s
+[Parallel(n_jobs=8)]: Done  13 out of  23 | elapsed:    1.4s remaining:    1.0s
+[Parallel(n_jobs=8)]: Done  18 out of  23 | elapsed:    1.4s remaining:    0.3s
+[Parallel(n_jobs=8)]: Done  23 out of  23 | elapsed:    1.5s finished

@@ -1,0 +1,4 @@
+# Jamais dans Git : caractéristiques recalculées depuis les données SEED-VIG et prédictions (contiennent les labels)
+results/raw_de/
+*.npz
+__pycache__/

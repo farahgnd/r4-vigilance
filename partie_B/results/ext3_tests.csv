@@ -1,0 +1,37 @@
+config,comparaison,metric,diff,p_wilcoxon,A_meilleur
+EOG,par sujet (globale) - intra-séance,COR,0.019071580989900114,0.22261524200439453,
+EOG,par sujet (globale) - intra-séance,RMSE,0.02624175685842953,0.15107226371765137,
+EOG,par sujet (par expérience) - intra-séance,COR,0.00628628135808231,0.7997725009918213,
+EOG,par sujet (par expérience) - intra-séance,RMSE,0.05597420968924521,7.319450378417969e-05,
+EEG postérieur,par sujet (globale) - intra-séance,COR,-0.03399136556100591,0.31455397605895996,
+EEG postérieur,par sujet (globale) - intra-séance,RMSE,0.10093908548455123,1.0251998901367188e-05,
+EEG postérieur,par sujet (par expérience) - intra-séance,COR,-0.03031833161593759,0.22261524200439453,
+EEG postérieur,par sujet (par expérience) - intra-séance,RMSE,0.07008201341495619,1.6689300537109375e-06,
+EEG frontal,par sujet (globale) - intra-séance,COR,-0.04376534174819516,0.4274179935455322,
+EEG frontal,par sujet (globale) - intra-séance,RMSE,0.07941757829163894,7.152557373046875e-07,
+EEG frontal,par sujet (par expérience) - intra-séance,COR,-0.00943505046444613,0.9405548572540283,
+EEG frontal,par sujet (par expérience) - intra-séance,RMSE,0.061933974051004564,2.384185791015625e-06,
+Fusion EOG+postérieur,par sujet (globale) - intra-séance,COR,0.05462268556398286,0.06981706619262695,
+Fusion EOG+postérieur,par sujet (globale) - intra-séance,RMSE,0.05262006737845073,0.0021359920501708984,
+Fusion EOG+postérieur,par sujet (par expérience) - intra-séance,COR,0.015314229927901107,0.988100528717041,
+Fusion EOG+postérieur,par sujet (par expérience) - intra-séance,RMSE,0.05977229960833929,4.5299530029296875e-06,
+Fusion EOG+frontal,par sujet (globale) - intra-séance,COR,-0.02608059837362536,0.869666576385498,
+Fusion EOG+frontal,par sujet (globale) - intra-séance,RMSE,0.08340376123578011,1.6689300537109375e-06,
+Fusion EOG+frontal,par sujet (par expérience) - intra-séance,COR,0.028230424957204573,0.481952428817749,
+Fusion EOG+frontal,par sujet (par expérience) - intra-séance,RMSE,0.0640298688748476,3.266334533691406e-05,
+Fusion EOG+frontal vs EOG,par sujet (globale),COR,-0.02039934446045415,0.8229274749755859,13.0
+Fusion EOG+frontal vs EOG,par sujet (globale),RMSE,0.04100328150541628,0.0007376670837402344,4.0
+Fusion EOG+postérieur vs EOG,par sujet (globale),COR,0.07441332994288229,0.06051826477050781,14.0
+Fusion EOG+postérieur vs EOG,par sujet (globale),RMSE,0.01108339094445877,0.7539846897125244,13.0
+EOG vs EEG postérieur,par sujet (globale),COR,0.16680917416632102,0.01787281036376953,18.0
+EOG vs EEG postérieur,par sujet (globale),RMSE,-0.09386275739585315,0.003070831298828125,18.0
+EOG vs EEG frontal,par sujet (globale),COR,0.20136858942655345,0.004338979721069336,19.0
+EOG vs EEG frontal,par sujet (globale),RMSE,-0.07855059185156177,0.0002148151397705078,19.0
+Fusion EOG+frontal vs EOG,par sujet (par expérience),COR,0.04669697850219359,0.04844093322753906,16.0
+Fusion EOG+frontal vs EOG,par sujet (par expérience),RMSE,-0.008103063686331916,0.4633810520172119,12.0
+Fusion EOG+postérieur vs EOG,par sujet (par expérience),COR,0.047890173938618344,0.16010499000549316,15.0
+Fusion EOG+postérieur vs EOG,par sujet (par expérience),RMSE,-0.011496829656468333,0.28614330291748047,14.0
+EOG vs EEG postérieur,par sujet (par expérience),COR,0.15035084058943488,0.002726316452026367,18.0
+EOG vs EEG postérieur,par sujet (par expérience),RMSE,-0.03327323249544239,0.0008494853973388672,21.0
+EOG vs EEG frontal,par sujet (par expérience),COR,0.15425299851098656,0.0034525394439697266,19.0
+EOG vs EEG frontal,par sujet (par expérience),RMSE,-0.0313345347801117,0.004851341247558594,17.0

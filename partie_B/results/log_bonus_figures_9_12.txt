@@ -1,0 +1,29 @@
+Figure 9 (19 expériences) — différence moyenne somnolent − éveillé :
+     delta  thêta  alpha  bêta  gamma
+FT7  -0.43   0.57   0.89 -0.69  -1.16
+FT8  -0.16   0.77   1.22 -0.44  -1.14
+T7    0.11   1.04   1.03 -0.81  -1.20
+T8    0.20   1.17   1.34 -0.36  -1.06
+TP7   0.33   1.40   1.40 -0.12  -0.90
+TP8   0.39   1.39   1.42 -0.28  -1.18
+CP1   0.06   1.03   1.21  0.14  -0.50
+CP2   0.24   1.22   1.39  0.27  -0.56
+P1    0.37   1.39   1.43  0.38  -0.30
+PZ    0.17   1.29   1.39  0.25  -0.39
+P2    0.33   1.43   1.48  0.34  -0.42
+PO3   0.33   1.44   1.44  0.24  -0.49
+POZ   0.12   1.27   1.36  0.35  -0.37
+PO4   0.34   1.54   1.44  0.28  -0.48
+O1    0.17   1.33   1.40  0.13  -0.53
+OZ    0.03   1.23   1.39  0.22  -0.43
+O2    0.19   1.31   1.34  0.15  -0.51
+Électrodes FDR<5 % par bande : {'delta': np.int64(0), 'thêta': np.int64(16), 'alpha': np.int64(17), 'bêta': np.int64(2), 'gamma': np.int64(11)}
+
+Figure 12 — diagonales :
+      modalite    classe  reproduction  article
+   EOG frontal   éveillé         0.666     0.77
+   EOG frontal   fatigué         0.757     0.84
+   EOG frontal somnolent         0.609     0.76
+EEG postérieur   éveillé         0.493     0.65
+EEG postérieur   fatigué         0.700     0.88
+EEG postérieur somnolent         0.430     0.72

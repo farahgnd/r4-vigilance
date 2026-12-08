@@ -4,6 +4,28 @@ Projet ECUE DMI-BCI – EPISEN (UPEC). Groupe : Farah Guendouci, Fatima Zohra Ch
 
 Reproduction de : W.-L. Zheng et B.-L. Lu, *A multimodal approach to estimating vigilance using EEG and forehead EOG*, J. Neural Eng. 14 (2017) 026017.
 
+## Organisation du dépôt : deux parties
+
+Le travail a été mené en **deux parties complémentaires**, sur le même protocole (23 expériences, 5 blocs contigus, réglage dans l'entraînement seulement, COR et RMSE sur les 885 prédictions concaténées) mais avec des choix différents. Les deux arrivent aux mêmes conclusions.
+
+| | **Partie A** : racine du dépôt (`src/`, `results/`, `reports/`) | **Partie B** : dossier [`partie_B/`](partie_B/) |
+| --- | --- | --- |
+| Réalisée par | [noms] | [noms] |
+| Caractéristiques EEG | `de_movingAve` (lissage causal) | `de_LDS` (comme l'article) + DE recalculée depuis `Raw_Data` |
+| Modèles | SVR, Ridge (repère) | SVR, **CCRF et CCNF** réimplémentés (numpy/scipy) |
+| Points forts | Protocole écrit avant calcul, IC bootstrap, Holm, grilles v1/v2, hyperparamètres, effet de la métrique, LOSO | Fig. 10 avec CCRF/CCNF, mesure de la fuite due au lissage, purge, contrôle « EEG décalé », LOSO regroupé par personne, Figures 9 et 12, bonus EOG |
+| Point d'entrée | ce README, `reports/` | [`partie_B/README.md`](partie_B/README.md), [`partie_B/CARTE_REPRODUCTIBILITE.md`](partie_B/CARTE_REPRODUCTIBILITE.md) |
+
+| Constat | Partie A | Partie B |
+| --- | --- | --- |
+| Fusion frontale, SVR (COR / RMSE) | 0,775 / 0,117 | 0,796 / 0,110 |
+| Fusion frontale, CCRF / CCNF (COR) | non reproduit | 0,803 / 0,831 |
+| Gain de la fusion sur l'EOG seul | +0,011 (p Holm 0,30) | +0,025 (p 0,23) |
+| Plis aléatoires (COR de la fusion) | 0,95 | 0,99 |
+| Nouveau sujet, EOG (COR / RMSE) | 0,79 / 0,15 | 0,79 / 0,15 |
+
+Le reste de ce README décrit la **partie A**.
+
 **Résultat principal** : grille SVR v1 (protocole d'origine), intra-sujet, 23 sujets. Voir `reports/tableau_principal.md`.
 **Points à lire avant tout** : `reports/ecarts.md` (écarts avec l'article), `reports/relecture.md` (document pour relecture).
 
