@@ -43,6 +43,7 @@ Temps de calcul : étape 1 ≈ 68 min (dont CCNF ≈ 90 %), question 2 ≈ 12 mi
 | `crf_models.py` | Implémentation CCRF et CCNF (gradients analytiques vérifiés numériquement) |
 | `plot_figure10.py` | Figure 10 reproduite |
 | `raw_de.py` | Recalcul de la DE sans lissage depuis `Raw_Data` |
+| `identify_smoothing.py` | Identification du lissage fourni (LDS centré, moyenne mobile causale) |
 | `question2.py`, `plot_question2.py` | Étape 2 : apport de l'EEG, fuites |
 | `extension3_loso.py` | Étape 3 : validation par sujet |
 | `bonus_eog_circularity.py`, `bonus_figures_9_12.py` | Bonus : analyse des caractéristiques EOG ; Figures 9 et 12 |
@@ -98,7 +99,7 @@ Temps de calcul : étape 1 ≈ 68 min (dont CCNF ≈ 90 %), question 2 ≈ 12 mi
 
 | Test | Résultat | Conclusion |
 |---|---|---|
-| Nature du lissage fourni (DE recalculée depuis `Raw_Data`) | `de_movingAve` ≈ moyenne mobile **causale** de ~7 fenêtres (r = 0,99) ; `de_LDS` ≈ lissage **non causal** centré de ~9 fenêtres (r = 0,90 vs 0,80 causal) | Le LDS utilise le futur : inapplicable en temps réel |
+| Nature du lissage fourni (DE recalculée depuis `Raw_Data`, `identify_smoothing.py`) | `de_movingAve` ≈ moyenne mobile **causale** de 7 fenêtres (r = 0,90, contre 0,79 au mieux en centré) ; `de_LDS` ≈ lissage **non causal** centré de 9 fenêtres (r = 0,82, contre 0,73 au mieux en causal) | Le LDS utilise le futur : inapplicable en temps réel |
 | Lissage centré sur toute la session vs dans chaque session | ΔCOR = +0,01 | Fuite par le lissage : négligeable |
 | LDS fourni vs lissage causal recalculé | ΔCOR = +0,02 (EEG, p = 0,13) ; −0,01 (fusion, p = 0,33) | Un lissage causal fait aussi bien |
 | Plis aléatoires au lieu de contigus | COR ≈ 0,99 pour toutes les modalités | Fuite massive par autocorrélation ; le découpage contigu de l'article est indispensable |

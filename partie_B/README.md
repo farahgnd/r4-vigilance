@@ -51,6 +51,7 @@ là où elle s'est arrêtée en cas d'interruption.
 | | `crf_models.py` | — | (module) CCRF et CCNF en numpy/scipy |
 | | `plot_figure10.py` | 5 s | `figure10_de_LDS.png` |
 | 2. Vérifier (apport EEG, fuites) | `raw_de.py` | 10 s | `raw_de/*.npz` (DE recalculée sans lissage) |
+| | `identify_smoothing.py` | 6 s | `smoothing_identification.csv` (LDS = centré 9 fenêtres, movingAve = causal 7) |
 | | `question2.py` | 12 min | `q2_summary.csv`, `q2_tests.csv`, `q2_per_experiment.csv` |
 | | `plot_question2.py` | 5 s | `figure_question2.png` |
 | 3. Étendre (validation par sujet) | `extension3_loso.py` | 82 min | `ext3_summary.csv`, `ext3_tests.csv`, `ext3_loso_per_experiment.csv` |

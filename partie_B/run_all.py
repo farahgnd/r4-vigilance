@@ -16,7 +16,7 @@ RES = os.path.join(HERE, "results")
 
 STEPS = {
     "step1": [("reproduce_zheng2017.py", "per_experiment_de_LDS.csv"), ("plot_figure10.py", None)],
-    "step2": [("raw_de.py", None), ("question2.py", "q2_per_experiment.csv"), ("plot_question2.py", None)],
+    "step2": [("raw_de.py", None), ("identify_smoothing.py", None), ("question2.py", "q2_per_experiment.csv"), ("plot_question2.py", None)],
     "step3": [("extension3_loso.py", "ext3_loso_per_experiment.csv")],
     "bonus": [("bonus_eog_circularity.py", None), ("bonus_figures_9_12.py", None)],
 }
