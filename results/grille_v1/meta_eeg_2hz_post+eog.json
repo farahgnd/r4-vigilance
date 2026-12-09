@@ -1,0 +1,24 @@
+{
+  "modalites": "eeg_2hz_post+eog",
+  "grille_svr": "v1",
+  "grille_detail": {
+    "C": [
+      0.1,
+      1,
+      10
+    ],
+    "gamma": [
+      "scale",
+      0.01,
+      0.001
+    ]
+  },
+  "n_sujets": 23,
+  "graine": 42,
+  "temps_s": 37.5,
+  "python": "3.14.5",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.1.2",
+  "commande": "src/baselines.py --modalities eeg_2hz_post eog --grille v1"
+}

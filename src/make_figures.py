@@ -13,6 +13,7 @@ Figures (dossier figures/) :
   fig06_lissage_causal.png            SVR brute contre SVR lissée (approximation CCRF)
   fig07_hyperparametres.png           C choisis (3 sujets) et bords de grille
   fig08_effet_metrique.png            RMSE concaténé contre moyenne des RMSE par pli
+  fig09_figure10_article.png          Figure 10 de l'article (SVR, grille v1, 23 sujets, moyenne ± ET)
   eda_distribution.png, eda_evolution.png, eda_autocorrelation.png (via src/eda.py)
 
 Usage :  python src/make_figures.py      (génère aussi reports/tableau_principal.md)
@@ -259,6 +260,68 @@ def fig08_effet_metrique() -> None:
     plt.close(fig)
 
 
+def fig09_figure10_article() -> None:
+    """Reproduction de la figure 10 de l'article (p. 11 du manuscrit), SVR seule, grille v1.
+
+    Moyenne ± écart-type (ddof = 1) sur les 23 sujets. CCRF et CCNF ne sont pas reproduits.
+    Repères de l'article : uniquement les valeurs écrites dans le texte ou les tableaux
+    (Tableaux 2 et 3 p. 9, texte p. 11). Les barres de la figure 10 ne sont pas lues.
+    """
+    # (libellé, clé, couleur, (COR, ET) article ou None, (RMSE, ET) article ou None)
+    groupes = [
+        ("EEG\npostérieur", "eeg_2hz_post", C_EEG, (0.7001, 0.2250), (0.1327, 0.0303)),
+        ("EOG\nfrontal", "eog", C_EOG, (0.7773, 0.1745), (0.1188, 0.0391)),
+        ("Postérieur\n+ EOG", "eeg_2hz_post+eog", C_FUS, None, None),
+        ("Temporal\n+ EOG", "eeg_2hz_temp+eog", C_FUS, None, None),
+        ("Frontal\n+ EOG", "eeg_2hz_front+eog", C_FUS, (0.83, None), (0.10, None)),
+    ]
+    d = {cle: svr(pd.read_csv(V1 / f"baselines_{cle}.csv")) for _, cle, *_ in groupes}
+    n = {len(v) for v in d.values()}
+    assert n == {23}, f"23 sujets attendus, trouvé {n}"
+
+    x = np.arange(len(groupes)) + np.array([0, 0, 0.6, 0.6, 0.6])   # espace entre les deux blocs
+    fig, axes = plt.subplots(2, 1, figsize=(6.2, 7.2), sharex=True)
+    for ax, met, idx_art, ylim in [(axes[0], "COR", 3, (0.3, 1.02)), (axes[1], "RMSE", 4, (0.04, 0.19))]:
+        for xi, g in zip(x, groupes):
+            v = d[g[1]][met]
+            m, sd = v.mean(), v.std()
+            ax.bar(xi, m, 0.55, color=g[2], edgecolor="black", linewidth=0.6, zorder=2)
+            ax.errorbar(xi, m, yerr=sd, color="black", capsize=4, linewidth=1, zorder=3)
+            ax.text(xi - 0.3, m, f"{m:.3f}\n±{sd:.3f}".replace(".", ","), ha="right", va="center",
+                    fontsize=6.5, color="#333333")
+            art = g[idx_art]
+            if art is not None:
+                ax.errorbar(xi + 0.38, art[0], yerr=art[1], fmt="D", color=C_ART, markersize=5,
+                            capsize=3 if art[1] else 0, linewidth=1, zorder=4)
+        sep = (x[1] + x[2]) / 2
+        ax.axvline(sep, color="grey", linewidth=0.8, linestyle="--")
+        ax.set_ylim(*ylim)
+        ax.set_ylabel(met)
+        ax.grid(axis="y", linewidth=0.4, alpha=0.5, zorder=0)
+        ax.text((x[0] + x[1]) / 2, ylim[1], "Modalité seule", ha="center", va="bottom", fontsize=8)
+        ax.text(x[3], ylim[1], "Fusion avec l'EOG frontal", ha="center", va="bottom", fontsize=8)
+    axes[0].set_title("(a) COR", fontsize=9, pad=14, loc="left")
+    axes[1].set_title("(b) RMSE", fontsize=9, pad=14, loc="left")
+    axes[1].set_xticks(x, [g[0] for g in groupes])
+
+    from matplotlib.patches import Patch
+    from matplotlib.lines import Line2D
+    axes[1].legend(handles=[Patch(facecolor=C_EEG, edgecolor="black", label="SVR, EEG seul (reproduction)"),
+                            Patch(facecolor=C_EOG, edgecolor="black", label="SVR, EOG seul (reproduction)"),
+                            Patch(facecolor=C_FUS, edgecolor="black", label="SVR, fusion (reproduction)"),
+                            Line2D([], [], marker="D", color=C_ART, linestyle="none",
+                                   label="Article, SVR (texte / tableaux)")],
+                   fontsize=7, frameon=False, loc="upper right", ncol=2)
+    fig.text(0.01, 0.005,
+             "Moyenne ± écart-type sur 23 sujets, SVR RBF, grille v1, EEG 2 Hz (de_movingAve), EOG icav_minh. "
+             "CCRF et CCNF non reproduits.\nArticle : Tableaux 2 et 3 p. 9 (± ET) ; texte p. 11 pour la fusion "
+             "frontale (pas d'ET publié).\nFusions postérieure et temporale : pas de valeur chiffrée dans l'article.",
+             fontsize=6, color="#444444")
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.savefig(FIG / "fig09_figure10_article.png", dpi=200)
+    plt.close(fig)
+
+
 def main() -> None:
     FIG.mkdir(exist_ok=True)
     t = build_table(RACINE)          # tableau principal : markdown + csv
@@ -272,6 +335,7 @@ def main() -> None:
     fig06_lissage_causal()
     fig07_hyperparametres()
     fig08_effet_metrique()
+    fig09_figure10_article()
     print("Figures régénérées dans figures/ :")
     for f in sorted(FIG.glob("*.png")):
         print("  ", f.name)
